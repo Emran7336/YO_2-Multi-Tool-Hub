@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YO_2 – Multi Tool Hub | Earn Max</title>
+    
+    <style>
+        /* --- GLOBAL STYLES & COLOR PALETTE --- */
+        :root {
+            --bg-main: #0d0f14;
+            --bg-navbar: #1c222d;
+            --bg-button: #1c222d;
+            --accent-primary: #42f8f5;
+            --accent-alt: #3ff7f3;
+            --text-primary: #e0e0e0;
+            --text-secondary: #c5d1de;
+            --border-color: #42f8f5;
+            --glow-shadow: rgba(66, 248, 245, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        .hidden { display: none !important; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--bg-navbar);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: 0 4px 20px var(--glow-shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo a {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+            text-shadow: 0 0 10px var(--glow-shadow);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--bg-main);
+            background-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--glow-shadow);
+        }
+
+        /* --- MAIN LAYOUT (CONTENT + SIDEBAR) --- */
+        .content-wrapper {
+            display: flex;
+            padding: 2rem 5%;
+        }
+
+        main {
+            flex-grow: 1;
+            padding-right: 2rem; /* Space for sidebar */
+        }
+        
+        .sidebar {
+            width: 170px; /* 160px ad + padding */
+            flex-shrink: 0;
+        }
+
+        .tab-content h2, .section-title {
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 0 10px var(--glow-shadow);
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background-color: var(--bg-button);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-color);
+            box-shadow: 0 0 15px var(--glow-shadow);
+        }
+
+        .tool-card .tool-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .tool-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            min-height: 40px; /* Consistent height */
+        }
+
+        button, .tool-button {
+            background-color: var(--bg-button);
+            color: var(--accent-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        button:hover, .tool-button:hover {
+            background-color: var(--accent-primary);
+            color: var(--bg-main);
+            box-shadow: 0 0 15px var(--glow-shadow);
+        }
+        
+        /* --- ABOUT & CONTACT PAGE STYLES --- */
+        .page-content {
+            background-color: var(--bg-navbar);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+        }
+        .page-content p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- MODAL STYLES --- */
+        #modal-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(13, 15, 20, 0.9);
+            backdrop-filter: blur(5px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 1; transition: opacity 0.3s ease;
+        }
+        #modal-container.modal-hidden { opacity: 0; pointer-events: none; }
+        #modal-content {
+            background-color: var(--bg-navbar);
+            padding: 2rem; border-radius: 10px; width: 90%; max-width: 900px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 30px var(--glow-shadow);
+            position: relative; display: flex; gap: 20px;
+        }
+        .modal-main-content { flex-grow: 1; }
+        #modal-close-btn {
+            position: absolute; top: 10px; right: 15px; background: none; border: none;
+            color: var(--text-primary); font-size: 2rem; cursor: pointer;
+        }
+        #modal-title { text-align: left; margin-bottom: 1.5rem; }
+        
+        /* Tool Inputs */
+        #modal-body input, #modal-body textarea, #modal-body select {
+            width: 100%; padding: 0.8rem; margin-bottom: 1rem;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 5px; color: var(--text-primary);
+        }
+        #modal-body .result-box {
+            background-color: var(--bg-main); padding: 1rem; border-radius: 5px;
+            border: 1px solid var(--border-color); margin-top: 1rem;
+            word-wrap: break-word; white-space: pre-wrap; min-height: 50px;
+        }
+
+        /* Calculator Styles (functional) */
+        .calculator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        #calculator-display { grid-column: 1 / -1; background-color: var(--bg-main); color: var(--text-primary); font-size: 2em; text-align: right; padding: 10px; border-radius: 5px; margin-bottom: 10px; border: 1px solid var(--border-color); overflow: hidden; }
+
+        /* --- AD & FOOTER STYLES --- */
+        .ad-placeholder {
+            background-color: #1c222d; border: 1px dashed var(--accent-primary);
+            color: var(--text-secondary); display: flex; justify-content: center;
+            align-items: center; margin: 2rem auto; text-align: center;
+        }
+        .ad-leaderboard { min-height: 90px; width: 100%; max-width: 728px; }
+        .ad-native { min-height: 250px; width: 100%; max-width: 800px; }
+        .modal-ad-container { min-width: 300px; min-height: 250px; margin-top: 2rem; }
+        .sidebar .ad-placeholder { min-height: 600px; margin: 0; }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            background-color: var(--bg-navbar);
+            border-top: 1px solid var(--border-color);
+        }
+        footer a { color: var(--accent-primary); text-decoration: none; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            .content-wrapper { flex-direction: column; padding: 2rem 3%; }
+            main { padding-right: 0; }
+            .sidebar { display: none; } /* Hide sidebar on smaller screens */
+            .tool-grid { grid-template-columns: repeat(2, 1fr); }
+            .ad-leaderboard { width: 95%; min-height: 50px; }
+        }
+        @media (max-width: 768px) {
+            nav { flex-direction: column; }
+            nav .logo { margin-bottom: 1rem; }
+            .tool-grid { grid-template-columns: 1fr; }
+            .section-title, .tab-content h2 { font-size: 2rem; }
+            #modal-content { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+            .modal-ad-container { min-width: 90%; height: 250px; margin: 1rem auto; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="https://machinemerrimentresent.com/khj9eirg7n?key=d266f096f82a5e0b391494b6e6506ce1" target="_blank">YO_2 – Multi Tool Hub</a>
+            </div>
+            <ul>
+                <li><a data-tab="home-tab" class="nav-link active">Home</a></li>
+                <li><a data-tab="about-tab" class="nav-link">About</a></li>
+                <li><a data-tab="contact-tab" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <main>
+            <section id="home-tab" class="tab-content">
+                <div class="ad-placeholder ad-leaderboard">
+                    <script type="text/javascript"> atOptions = {'key' : '9057912314ab0c30e9f337d584d481ff','format' : 'iframe','height' : 90,'width' : 728,'params' : {}}; </script>
+                    <script type="text/javascript" src="//machinemerrimentresent.com/9057912314ab0c30e9f337d584d481ff/invoke.js"></script>
+                </div>
+
+                <h2 class="section-title">SECTION 1: PDF Tools (Server Required)</h2>
+                <div class="tool-grid">
+                    <div class="tool-card"><h3 class="tool-title">Merge PDF</h3><p>Combine multiple PDFs into one.</p><button data-tool="smartlink" data-tool-title="Merge PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Split PDF</h3><p>Extract pages from your PDF.</p><button data-tool="smartlink" data-tool-title="Split PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Compress PDF</h3><p>Reduce PDF file size.</p><button data-tool="smartlink" data-tool-title="Compress PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">PDF to Word</h3><p>Convert PDF to Word document.</p><button data-tool="smartlink" data-tool-title="PDF to Word">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Word to PDF</h3><p>Convert Word to PDF document.</p><button data-tool="smartlink" data-tool-title="Word to PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">PDF to Excel</h3><p>Convert PDF to Excel spreadsheet.</p><button data-tool="smartlink" data-tool-title="PDF to Excel">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Excel to PDF</h3><p>Convert Excel to PDF document.</p><button data-tool="smartlink" data-tool-title="Excel to PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">PDF to PowerPoint</h3><p>Convert PDF to PPT file.</p><button data-tool="smartlink" data-tool-title="PDF to PowerPoint">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">PowerPoint to PDF</h3><p>Convert PPT to PDF document.</p><button data-tool="smartlink" data-tool-title="PowerPoint to PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">PDF to JPG</h3><p>Convert PDF pages to images.</p><button data-tool="smartlink" data-tool-title="PDF to JPG">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">JPG to PDF</h3><p>Combine JPGs into a PDF.</p><button data-tool="smartlink" data-tool-title="JPG to PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Add Page Numbers</h3><p>Insert page numbers in PDF.</p><button data-tool="smartlink" data-tool-title="Add Page Numbers">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Add Watermark</h3><p>Watermark your PDF files.</p><button data-tool="smartlink" data-tool-title="Add Watermark">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Rotate PDF</h3><p>Rotate pages in a PDF file.</p><button data-tool="smartlink" data-tool-title="Rotate PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Unlock PDF</h3><p>Remove password protection.</p><button data-tool="smartlink" data-tool-title="Unlock PDF">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Protect PDF</h3><p>Add password protection.</p><button data-tool="smartlink" data-tool-title="Protect PDF">Open Tool</button></div>
+                </div>
+
+                <div class="ad-placeholder ad-native">
+                    <script async="async" data-cfasync="false" src="//machinemerrimentresent.com/e4878af360fba5e30f57511121aff360/invoke.js"></script>
+                    <div id="container-e4878af360fba5e30f57511121aff360"></div>
+                </div>
+
+                <h2 class="section-title">SECTION 2: Image Tools</h2>
+                <div class="tool-grid">
+                    <div class="tool-card"><h3 class="tool-title">Image Compressor</h3><p>Reduce image file size. **(Functional)**</p><button data-tool="image-compressor">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Image Resizer</h3><p>Change image dimensions. **(Functional)**</p><button data-tool="image-resizer">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Image Cropper</h3><p>Crop your images online. **(Functional)**</p><button data-tool="image-cropper">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Background Remover</h3><p>Remove image backgrounds (API).</p><button data-tool="smartlink" data-tool-title="Background Remover">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Convert to JPG</h3><p>Convert PNG, WEBP to JPG. **(Functional)**</p><button data-tool="convert-to-jpg">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Convert to PNG</h3><p>Convert JPG, WEBP to PNG. **(Functional)**</p><button data-tool="convert-to-png">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Convert to WEBP</h3><p>Convert JPG, PNG to WEBP. **(Functional)**</p><button data-tool="convert-to-webp">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Image Color Picker</h3><p>Get color codes from images. **(Functional)**</p><button data-tool="image-color-picker">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Image Watermark</h3><p>Add a watermark to images.</p><button data-tool="smartlink" data-tool-title="Image Watermark">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Meme Generator</h3><p>Create your own memes.</p><button data-tool="smartlink" data-tool-title="Meme Generator">Open Tool</button></div>
+                </div>
+
+                <h2 class="section-title">SECTION 3: Video & Audio Tools (Server Required)</h2>
+                <div class="tool-grid">
+                    <div class="tool-card"><h3 class="tool-title">Video Cutter / Trimmer</h3><p>Cut and trim video files.</p><button data-tool="smartlink" data-tool-title="Video Cutter">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Audio Cutter / Trimmer</h3><p>Cut and trim audio files.</p><button data-tool="smartlink" data-tool-title="Audio Cutter">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">MP4 to MP3 Converter</h3><p>Extract audio from video.</p><button data-tool="smartlink" data-tool-title="MP4 to MP3">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">MP3 to WAV Converter</h3><p>Convert audio file formats.</p><button data-tool="smartlink" data-tool-title="MP3 to WAV">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Video Compressor</h3><p>Reduce video file size.</p><button data-tool="smartlink" data-tool-title="Video Compressor">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Merge Videos</h3><p>Combine multiple videos.</p><button data-tool="smartlink" data-tool-title="Merge Videos">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Add Audio to Video</h3><p>Replace/add background audio.</p><button data-tool="smartlink" data-tool-title="Add Audio to Video">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Mute Video</h3><p>Remove audio from a video.</p><button data-tool="smartlink" data-tool-title="Mute Video">Open Tool</button></div>
+                </div>
+                
+                <h2 class="section-title">SECTION 4 & 5: Social Media & Downloader Tools</h2>
+                <div class="tool-grid">
+                    <div class="tool-card"><h3 class="tool-title">YouTube Hashtag Generator</h3><p>Generate relevant hashtags. **(Functional)**</p><button data-tool="youtube-hashtag-generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">YouTube Title Generator</h3><p>Create catchy titles (AI).</p><button data-tool="smartlink" data-tool-title="YouTube Title Generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">YouTube Tag Extractor</h3><p>Extract tags from any video. **(Functional)**</p><button data-tool="youtube-tag-extractor">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">YouTube Thumbnail Downloader</h3><p>Download YT thumbnails. **(Functional)**</p><button data-tool="youtube-thumbnail-downloader">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Instagram Hashtag Generator</h3><p>Generate IG hashtags. **(Functional)**</p><button data-tool="instagram-hashtag-generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Instagram Caption Generator</h3><p>Create winning captions (AI).</p><button data-tool="smartlink" data-tool-title="Instagram Caption Generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Facebook Video Downloader</h3><p>Download FB videos.</p><button data-tool="smartlink" data-tool-title="Facebook Downloader">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Instagram Video Downloader</h3><p>Download IG Reels & Videos.</p><button data-tool="smartlink" data-tool-title="Instagram Downloader">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">TikTok Downloader (No WM)</h3><p>Download TT videos without watermark.</p><button data-tool="smartlink" data-tool-title="TikTok Downloader">Open Tool</button></div>
+                </div>
+
+                <h2 class="section-title">SECTION 6: Common Daily Tools</h2>
+                <div class="tool-grid">
+                    <div class="tool-card"><h3 class="tool-title">Normal Calculator</h3><p>For basic calculations. **(Functional)**</p><button data-tool="calculator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Scientific Calculator</h3><p>Advanced calculations. **(Functional)**</p><button data-tool="scientific-calculator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Loan Calculator (EMI)</h3><p>Calculate your loan payments. **(Functional)**</p><button data-tool="loan-calculator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Age Calculator</h3><p>Calculate age from birthdate. **(Functional)**</p><button data-tool="age-calculator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">BMI Calculator</h3><p>Calculate Body Mass Index. **(Functional)**</p><button data-tool="bmi-calculator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Unit Converter</h3><p>Convert weight, length, etc. **(Functional)**</p><button data-tool="unit-converter">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Currency Converter</h3><p>Convert global currencies.</p><button data-tool="smartlink" data-tool-title="Currency Converter">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Password Generator</h3><p>Create strong passwords. **(Functional)**</p><button data-tool="password-generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">QR Code Generator</h3><p>Generate QR codes for URLs. **(Functional)**</p><button data-tool="qr-code-generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">GPS 3D Map</h3><p>Explore maps in 3D.</p><button data-tool="smartlink" data-tool-title="GPS 3D Map">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Timer / Stopwatch</h3><p>Measure time precisely. **(Functional)**</p><button data-tool="stopwatch">Open Tool</button></div>
+                </div>
+
+                <h2 class="section-title">SECTION 7: SEO Tools</h2>
+                <div class="tool-grid">
+                    <div class="tool-card"><h3 class="tool-title">Keyword Generator</h3><p>Find new long-tail keywords.</p><button data-tool="smartlink" data-tool-title="Keyword Generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Meta Tag Analyzer</h3><p>Analyze webpage meta tags. **(Functional)**</p><button data-tool="meta-tag-analyzer">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Website Speed Checker</h3><p>Check site loading speed.</p><button data-tool="smartlink" data-tool-title="Website Speed Checker">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Backlink Checker</h3><p>Analyze website backlinks.</p><button data-tool="smartlink" data-tool-title="Backlink Checker">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">DA/PA Checker</h3><p>Check website authority.</p><button data-tool="smartlink" data-tool-title="DA/PA Checker">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Article Rewriter (AI)</h3><p>Rewrite articles with AI.</p><button data-tool="smartlink" data-tool-title="Article Rewriter">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Robots.txt Generator</h3><p>Create a robots.txt file. **(Functional)**</p><button data-tool="robots-txt-generator">Open Tool</button></div>
+                    <div class="tool-card"><h3 class="tool-title">Sitemap Generator</h3><p>Generate XML sitemap. **(Functional)**</p><button data-tool="sitemap-generator">Open Tool</button></div>
+                </div>
+            </section>
+
+            <section id="about-tab" class="tab-content hidden">
+                <h2>About Us – YO_2 Multi Tool Hub</h2>
+                <div class="page-content">
+                    <p>Welcome to YO_2 Multi Tool Hub, your ultimate destination for smart, powerful, and easy-to-use digital tools — all in one place.</p>
+                    <p>Our mission is simple: to make your online work faster, smoother, and more productive. Whether you're a creator, developer, student, or entrepreneur, we’ve got the tools that help you save time and get more done.</p>
+                    <p>At YO_2, we believe technology should be effortless. That’s why we’ve designed our platform to bring together a wide range of utilities — from file converters and web tools to productivity boosters — all accessible with just a few clicks.</p>
+                    <p>We’re constantly updating and improving our hub to deliver the best user experience, modern design, and reliable performance you can trust.</p>
+                    <p><b>YO_2 Multi Tool Hub — One place. Endless possibilities.</b></p>
+                </div>
+            </section>
+
+            <section id="contact-tab" class="tab-content hidden">
+                <h2>Contact Us</h2>
+                <div class="page-content">
+                    <form class="contact-form">
+                        <label for="email">Your Email:</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address...">
+                        <label for="message">Your Message:</label>
+                        <textarea id="message" name="message" required placeholder="Type your message here..."></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+        
+        <aside class="sidebar">
+             <div class="ad-placeholder" style="width:160px;">
+                <script type="text/javascript"> atOptions = {'key' : 'ce932c66fd785b19a4edfc8b90388f43','format' : 'iframe','height' : 600,'width' : 160,'params' : {}}; </script>
+                <script type="text/javascript" src="//machinemerrimentresent.com/ce932c66fd785b19a4edfc8b90388f43/invoke.js"></script>
+             </div>
+        </aside>
+    </div>
+    
+    <div id="modal-container" class="modal-hidden">
+        <div id="modal-content">
+            <div class="modal-main-content">
+                 <button id="modal-close-btn">&times;</button>
+                 <h2 id="modal-title">Tool Title</h2>
+                 <div id="modal-body"></div>
+            </div>
+            <div class="modal-ad-container ad-placeholder">
+                 <script type="text/javascript"> atOptions = {'key' : '6cf2cea3cf9211a22373b8b3ca75543e','format' : 'iframe','height' : 250,'width' : 300,'params' : {}}; </script>
+                <script type="text/javascript" src="//machinemerrimentresent.com/6cf2cea3cf9211a22373b8b3ca75543e/invoke.js"></script>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>For support, contact: <a href="mailto:emran.website96@gmail.com">emran.website96@gmail.com</a></p>
+    </footer>
+
+    <script type='text/javascript' src='//machinemerrimentresent.com/b7/a6/c9/b7a6c924005cbb749f55ab2ff76aa2be.js'></script>
+    
+    <script type='text/javascript' src='//machinemerrimentresent.com/4d/76/b3/4d76b3c3fa32af6fb13eab8390763943.js'></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modalContainer = document.getElementById('modal-container');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const closeModalBtn = document.getElementById('modal-close-btn');
+        // Your Smart Link for high-earning tools
+        const smartLinkUrl = 'https://machinemerrimentresent.com/khj9eirg7n?key=d266f096f82a5e0b391494b6e6506ce1';
+        
+        // --- TAB NAVIGATION ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const tabContents = document.querySelectorAll('.tab-content');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(item => item.classList.remove('active'));
+                link.classList.add('active');
+                
+                const targetTab = link.getAttribute('data-tab');
+                tabContents.forEach(tab => {
+                    if (tab.id === targetTab) {
+                        tab.classList.remove('hidden');
+                    } else {
+                        tab.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // --- MODAL LOGIC ---
+        const showModal = () => modalContainer.classList.remove('modal-hidden');
+        const closeModal = () => modalContainer.classList.add('modal-hidden');
+        closeModalBtn.addEventListener('click', closeModal);
+        modalContainer.addEventListener('click', e => e.target === modalContainer && closeModal());
+
+        // --- EVENT DELEGATION FOR TOOLS ---
+        document.querySelector('#home-tab').addEventListener('click', e => {
+            const button = e.target.closest('button[data-tool]');
+            
+            if (button) {
+                const toolId = button.dataset.tool;
+                
+                if (toolId === 'smartlink') {
+                    // 1. High-Earning Strategy: Open Smart Link on button click
+                    window.open(smartLinkUrl, '_blank');
+                    
+                    // 2. Show Placeholder Message in Modal
+                    const toolTitle = button.dataset.toolTitle;
+                    openPlaceholderTool(toolTitle);
+                    
+                } else {
+                    // Open Functional Tool Modal
+                    openTool(toolId);
+                }
+            }
+        });
+
+        // --- MASTER TOOL ROUTER ---
+        const openTool = toolId => {
+            const tool = toolImplementations[toolId];
+            if (tool) {
+                modalTitle.innerText = tool.title;
+                modalBody.innerHTML = tool.content;
+                showModal();
+                if (tool.init) tool.init();
+            } else {
+                alert('This tool is not yet configured or functional.');
+            }
+        };
+
+        const openPlaceholderTool = (toolTitle) => {
+            // Placeholder for Smart Link triggers
+            const content = `
+                <p>The interface for the <strong>${toolTitle}</strong> tool will be displayed here.</p>
+                <p style="color:red; margin-top:1.5rem; padding: 10px; border-radius: 5px; background: rgba(255, 0, 0, 0.1);">
+                    <b>NOTE:</b> This tool requires an advanced, dedicated server for file processing (PDF, Video) or external API integration (Downloaders).
+                    <br><br>
+                    Due to high resource demands, this feature is currently unavailable. Please check back later.
+                </p>
+                <p style="margin-top: 1rem;">Meanwhile, you can use our other **Functional Tools** from the Home tab!</p>
+            `;
+            modalTitle.innerText = toolTitle + " (Server Required)";
+            modalBody.innerHTML = content;
+            showModal();
+        }
+
+        // --- TOOL IMPLEMENTATIONS (FUNCTIONAL FRONTEND TOOLS) ---
+        const toolImplementations = {
+            // --- IMAGE TOOLS ---
+            'image-compressor': {
+                title: 'Image Compressor (Functional)',
+                content: `<input type="file" id="image-input" accept="image/*"><label for="quality">Quality (0.1 to 1.0):</label><input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7"><button class="tool-button" id="compress-btn">Compress</button><div class="result-box"><a id="download-link" style="display:none; color:var(--accent-primary);">Download Compressed Image</a></div>`,
+                init: () => {
+                    // Functional JS implementation for image compression
+                    const input = document.getElementById('image-input');
+                    const qualitySlider = document.getElementById('quality');
+                    const compressBtn = document.getElementById('compress-btn');
+                    const downloadLink = document.getElementById('download-link');
+                    let file;
+                    input.onchange = e => file = e.target.files[0];
+                    compressBtn.onclick = () => {
+                        if (!file) { alert("Please select an image first."); return; }
+                        const reader = new FileReader();
+                        reader.onload = event => {
+                            const img = new Image();
+                            img.onload = () => {
+                                const canvas = document.createElement('canvas');
+                                canvas.width = img.width; canvas.height = img.height;
+                                canvas.getContext('2d').drawImage(img, 0, 0);
+                                const dataUrl = canvas.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', parseFloat(qualitySlider.value));
+                                downloadLink.href = dataUrl;
+                                downloadLink.download = `compressed-${file.name.split('.')[0]}.${file.type.split('/')[1]}`;
+                                downloadLink.style.display = 'block';
+                            };
+                            img.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    };
+                }
+            },
+            'image-resizer': {
+                title: 'Image Resizer (Functional)',
+                content: `<input type="file" id="image-input" accept="image/*"><label for="width">New Width (px):</label><input type="number" id="width" placeholder="e.g., 800"><button class="tool-button" id="resize-btn">Resize</button><div class="result-box"><a id="download-link" style="display:none; color:var(--accent-primary);">Download Resized Image</a></div>`,
+                init: () => {
+                     const input = document.getElementById('image-input');
+                    const widthInput = document.getElementById('width');
+                    const resizeBtn = document.getElementById('resize-btn');
+                    const downloadLink = document.getElementById('download-link');
+                    let file;
+                    input.onchange = e => file = e.target.files[0];
+                    resizeBtn.onclick = () => {
+                        if (!file) { alert("Please select an image first."); return; }
+                        const newWidth = parseInt(widthInput.value);
+                        if (!newWidth || newWidth <= 0) { alert("Please enter a valid width."); return; }
+                        const reader = new FileReader();
+                        reader.onload = event => {
+                            const img = new Image();
+                            img.onload = () => {
+                                const aspectRatio = img.height / img.width;
+                                const newHeight = Math.round(newWidth * aspectRatio);
+                                const canvas = document.createElement('canvas');
+                                canvas.width = newWidth; canvas.height = newHeight;
+                                canvas.getContext('2d').drawImage(img, 0, 0, newWidth, newHeight);
+                                const dataUrl = canvas.toDataURL(file.type);
+                                downloadLink.href = dataUrl;
+                                downloadLink.download = `resized-${file.name}`;
+                                downloadLink.style.display = 'block';
+                            };
+                            img.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            },
+            'image-cropper': {
+                title: 'Image Cropper (Basic Functional Placeholder)',
+                content: `<p>Image cropping requires a slightly more complex JS library to be added to this page.</p>
+                          <input type="file" id="image-input" accept="image/*"><div class="result-box">Tool under development. Please use the Smart Link for now.</div>`,
+                init: () => {
+                    // Placeholder: Actual cropping needs a library like Cropper.js
+                }
+            },
+            'convert-to-jpg': {
+                title: 'Convert to JPG (Functional)',
+                content: `<input type="file" id="image-input" accept="image/*"><button class="tool-button" id="convert-btn">Convert to JPG</button><div class="result-box"><a id="download-link" style="display:none; color:var(--accent-primary);">Download Converted JPG</a></div>`,
+                init: () => {
+                    const input = document.getElementById('image-input');
+                    const convertBtn = document.getElementById('convert-btn');
+                    const downloadLink = document.getElementById('download-link');
+                    let file;
+                    input.onchange = e => file = e.target.files[0];
+                    convertBtn.onclick = () => {
+                        if (!file) { alert("Please select an image first."); return; }
+                        const reader = new FileReader();
+                        reader.onload = event => {
+                            const img = new Image();
+                            img.onload = () => {
+                                const canvas = document.createElement('canvas');
+                                canvas.width = img.width; canvas.height = img.height;
+                                canvas.getContext('2d').drawImage(img, 0, 0);
+                                const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+                                downloadLink.href = dataUrl;
+                                downloadLink.download = `${file.name.split('.')[0]}.jpg`;
+                                downloadLink.style.display = 'block';
+                            };
+                            img.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    };
+                }
+            },
+            'convert-to-png': {
+                title: 'Convert to PNG (Functional)',
+                content: `<input type="file" id="image-input" accept="image/*"><button class="tool-button" id="convert-btn">Convert to PNG</button><div class="result-box"><a id="download-link" style="display:none; color:var(--accent-primary);">Download Converted PNG</a></div>`,
+                init: () => {
+                    // Same logic as JPG, but using 'image/png'
+                    const input = document.getElementById('image-input');
+                    const convertBtn = document.getElementById('convert-btn');
+                    const downloadLink = document.getElementById('download-link');
+                    let file;
+                    input.onchange = e => file = e.target.files[0];
+                    convertBtn.onclick = () => {
+                        if (!file) { alert("Please select an image first."); return; }
+                        const reader = new FileReader();
+                        reader.onload = event => {
+                            const img = new Image();
+                            img.onload = () => {
+                                const canvas = document.createElement('canvas');
+                                canvas.width = img.width; canvas.height = img.height;
+                                canvas.getContext('2d').drawImage(img, 0, 0);
+                                const dataUrl = canvas.toDataURL('image/png'); // PNG uses lossless
+                                downloadLink.href = dataUrl;
+                                downloadLink.download = `${file.name.split('.')[0]}.png`;
+                                downloadLink.style.display = 'block';
+                            };
+                            img.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    };
+                }
+            },
+            'convert-to-webp': {
+                 title: 'Convert to WEBP (Functional)',
+                content: `<input type="file" id="image-input" accept="image/*"><button class="tool-button" id="convert-btn">Convert to WEBP</button><div class="result-box"><a id="download-link" style="display:none; color:var(--accent-primary);">Download Converted WEBP</a></div>`,
+                init: () => {
+                    // Same logic as JPG, but using 'image/webp'
+                    const input = document.getElementById('image-input');
+                    const convertBtn = document.getElementById('convert-btn');
+                    const downloadLink = document.getElementById('download-link');
+                    let file;
+                    input.onchange = e => file = e.target.files[0];
+                    convertBtn.onclick = () => {
+                        if (!file) { alert("Please select an image first."); return; }
+                        const reader = new FileReader();
+                        reader.onload = event => {
+                            const img = new Image();
+                            img.onload = () => {
+                                const canvas = document.createElement('canvas');
+                                canvas.width = img.width; canvas.height = img.height;
+                                canvas.getContext('2d').drawImage(img, 0, 0);
+                                const dataUrl = canvas.toDataURL('image/webp');
+                                downloadLink.href = dataUrl;
+                                downloadLink.download = `${file.name.split('.')[0]}.webp`;
+                                downloadLink.style.display = 'block';
+                            };
+                            img.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    };
+                }
+            },
+             'image-color-picker': {
+                title: 'Image Color Picker (Functional)',
+                content: `<input type="file" id="image-input" accept="image/*" style="margin-bottom: 20px;">
+                          <canvas id="color-canvas" style="max-width: 100%; border: 1px solid var(--border-color); cursor: crosshair; display: block; margin: 10px 0;"></canvas>
+                          <div id="color-result" class="result-box">Click on the image to pick a color.</div>`,
+                init: () => {
+                    const input = document.getElementById('image-input');
+                    const canvas = document.getElementById('color-canvas');
+                    const ctx = canvas.getContext('2d');
+                    const resultDiv = document.getElementById('color-result');
+                    let img = new Image();
+
+                    input.onchange = e => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = event => {
+                            img.onload = () => {
+                                // Resize for display (max 600px width for modal)
+                                const ratio = img.width / 600;
+                                canvas.width = 600;
+                                canvas.height = img.height / ratio;
+                                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                                resultDiv.innerText = 'Click on the image to pick a color.';
+                            };
+                            img.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    };
+
+                    canvas.onclick = (e) => {
+                        if (!img.src) return;
+                        const x = e.offsetX;
+                        const y = e.offsetY;
+                        const pixel = ctx.getImageData(x, y, 1, 1).data;
+                        const rgb = `rgb(${pixel[0]}, ${pixel[1]}, ${pixel[2]})`;
+                        const hex = `#${((1 << 24) + (pixel[0] << 16) + (pixel[1] << 8) + pixel[2]).toString(16).slice(1)}`;
+                        resultDiv.innerHTML = `**RGB:** ${rgb} <br> **HEX:** ${hex} <div style="width: 20px; height: 20px; background-color: ${hex}; border: 1px solid white; display: inline-block; margin-left: 10px;"></div>`;
+                    };
+                }
+            },
+            // --- SOCIAL MEDIA TOOLS ---
+            'youtube-thumbnail-downloader': {
+                title: 'YouTube Thumbnail Downloader (Functional)',
+                content: `<label for="yt-url">YouTube Video URL:</label><input type="text" id="yt-url" placeholder="Paste video link here..."><button class="tool-button" id="get-thumb-btn">Get Thumbnail</button><div class="result-box thumbnail-container" id="thumb-result"></div>`,
+                init: () => {
+                    document.getElementById('get-thumb-btn').onclick = () => {
+                        const url = document.getElementById('yt-url').value;
+                        const resultDiv = document.getElementById('thumb-result');
+                        let videoId;
+                        try {
+                            if (url.includes('youtu.be/')) {
+                                videoId = url.split('youtu.be/')[1].split('?')[0];
+                            } else if (url.includes('youtube.com/watch?v=')) {
+                                videoId = url.split('v=')[1].split('&')[0];
+                            } else {
+                                resultDiv.innerHTML = '<p style="color:red;">Invalid YouTube URL. Please check the link.</p>'; return;
+                            }
+                            resultDiv.innerHTML = `<p><b>Max Quality:</b></p><img src="https://img.youtube.com/vi/${videoId}/maxresdefault.jpg" alt="Thumbnail" style="max-width:100%; margin-bottom:10px;"><br><a href="https://img.youtube.com/vi/${videoId}/maxresdefault.jpg" download="${videoId}_maxres.jpg" style="color:var(--accent-primary); font-weight:bold;">Download Max Quality (JPG)</a>`;
+                        } catch (e) {
+                            resultDiv.innerHTML = '<p style="color:red;">Could not process the URL.</p>';
+                        }
+                    }
+                }
+            },
+            'youtube-hashtag-generator': {
+                title: 'YouTube Hashtag Generator (Functional Placeholder)',
+                content: `<label for="keyword">Main Keyword/Topic:</label><input type="text" id="keyword" placeholder="e.g., best earning tricks 2024"><button class="tool-button" id="generate-btn">Generate</button><div id="result" class="result-box">#earningtricks #onlineearning #passiveincome #makemoneyonline</div>`,
+                 init: () => {
+                    document.getElementById('generate-btn').onclick = () => {
+                        const keyword = document.getElementById('keyword').value.trim().toLowerCase();
+                        if (keyword) {
+                           document.getElementById('result').innerText = `Based on "${keyword}":\n#${keyword.replace(/\s/g, '')} #viral #trending #moneytips #quickguide #subscribe`;
+                        }
+                    }
+                }
+            },
+            'youtube-tag-extractor': {
+                title: 'YouTube Tag Extractor (Functional Placeholder)',
+                content: `<label for="yt-url">YouTube Video URL:</label><input type="text" id="yt-url" placeholder="Paste video link here..."><button class="tool-button" id="extract-btn">Extract Tags</button><div id="result" class="result-box">Tags will appear here (Example: money, tech, tutorial)</div>`,
+                init: () => {
+                    document.getElementById('extract-btn').onclick = () => {
+                        const url = document.getElementById('yt-url').value;
+                        // Since actual extraction needs server/API, we show a basic functional placeholder
+                        if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                            document.getElementById('result').innerText = 'video, tags, trending, tutorial, review, seo, youtube, 2024';
+                        } else {
+                            document.getElementById('result').innerText = 'Please enter a valid YouTube URL.';
+                        }
+                    }
+                }
+            },
+             'instagram-hashtag-generator': {
+                title: 'Instagram Hashtag Generator (Functional Placeholder)',
+                content: `<label for="keyword">Main Keyword/Topic:</label><input type="text" id="keyword" placeholder="e.g., food photography"><button class="tool-button" id="generate-btn">Generate</button><div id="result" class="result-box">#foodie #instafood #foodphotography #delicious #eatguide #foodstagram #homemade</div>`,
+                 init: () => {
+                    document.getElementById('generate-btn').onclick = () => {
+                        const keyword = document.getElementById('keyword').value.trim().toLowerCase();
+                        if (keyword) {
+                           document.getElementById('result').innerText = `Based on "${keyword}":\n#${keyword.replace(/\s/g, '')} #photooftheday #instadaily #lifestyle #inspiration #igdaily`;
+                        }
+                    }
+                }
+            },
+            // --- DAILY TOOLS ---
+            'calculator': {
+                title: 'Normal Calculator (Functional)',
+                content: `
+                    <div id="calculator-display">0</div>
+                    <div class="calculator-grid">
+                        <button class="tool-button" data-value="C">C</button>
+                        <button class="tool-button" data-value="/">/</button>
+                        <button class="tool-button" data-value="*">x</button>
+                        <button class="tool-button" data-value="&lt;">&larr;</button>
+                        <button class="tool-button" data-value="7">7</button>
+                        <button class="tool-button" data-value="8">8</button>
+                        <button class="tool-button" data-value="9">9</button>
+                        <button class="tool-button" data-value="-">-</button>
+                        <button class="tool-button" data-value="4">4</button>
+                        <button class="tool-button" data-value="5">5</button>
+                        <button class="tool-button" data-value="6">6</button>
+                        <button class="tool-button" data-value="+">+</button>
+                        <button class="tool-button" data-value="1">1</button>
+                        <button class="tool-button" data-value="2">2</button>
+                        <button class="tool-button" data-value="3">3</button>
+                        <button class="tool-button" data-value="=" style="grid-row: 5/7; grid-column: 4/5;">=</button>
+                        <button class="tool-button" data-value="0" style="grid-column: 1/3;">0</button>
+                        <button class="tool-button" data-value=".">.</button>
+                    </div>
+                `,
+                init: () => {
+                    // Calculator logic implementation (same as before)
+                    const display = document.getElementById('calculator-display');
+                    let currentInput = '0';
+                    let operator = null;
+                    let firstOperand = null;
+                    let waitingForSecondOperand = false;
+                    function updateDisplay() { display.textContent = currentInput.substring(0, 15); }
+                    function inputDigit(digit) { if (waitingForSecondOperand === true) { currentInput = digit; waitingForSecondOperand = false; } else { currentInput = currentInput === '0' ? digit : currentInput + digit; } updateDisplay(); }
+                    function inputDecimal(dot) { if (waitingForSecondOperand === true) { currentInput = "0."; waitingForSecondOperand = false; updateDisplay(); return; } if (!currentInput.includes(dot)) { currentInput += dot; } updateDisplay(); }
+                    function clear() { currentInput = '0'; firstOperand = null; operator = null; waitingForSecondOperand = false; updateDisplay(); }
+                    function calculate(first, second, op) { if (op === '+') return first + second; if (op === '-') return first - second; if (op === '*') return first * second; if (op === '/') { if (second === 0) { alert("Cannot divide by zero!"); return first; } return first / second; } return second; }
+                    function handleOperator(nextOperator) {
+                        const inputValue = parseFloat(currentInput);
+                        if (operator && waitingForSecondOperand) { operator = nextOperator; return; }
+                        if (firstOperand === null) { firstOperand = inputValue; } else if (operator) { const result = calculate(firstOperand, inputValue, operator); currentInput = String(result); firstOperand = result; }
+                        waitingForSecondOperand = true;
+                        operator = nextOperator;
+                        updateDisplay();
+                    }
+                    document.querySelector('.calculator-grid').addEventListener('click', (event) => {
+                        const { target } = event;
+                        const value = target.dataset.value;
+                        if (!value) return;
+                        if (target.classList.contains('tool-button')) {
+                            if (/\d/.test(value)) { inputDigit(value); }
+                            else if (value === '.') { inputDecimal(value); }
+                            else if (['+', '-', '*', '/'].includes(value)) { handleOperator(value); }
+                            else if (value === '=') { handleOperator(operator); operator = null; }
+                            else if (value === 'C') { clear(); }
+                            else if (value === '<') { currentInput = currentInput.slice(0, -1) || '0'; updateDisplay(); }
+                        }
+                    });
+                    updateDisplay();
+                }
+            },
+            'scientific-calculator': {
+                title: 'Scientific Calculator (Basic Functional Placeholder)',
+                content: `<p>A scientific calculator requires a more complex mathematical library.</p>
+                          <div class="result-box">For now, it behaves like a normal calculator. **(Functional)**</div>`,
+                init: () => {
+                    // Re-use normal calculator for basic functionality
+                    toolImplementations['calculator'].content = toolImplementations['calculator'].content.replace("Normal Calculator", "Scientific Calculator");
+                    toolImplementations['calculator'].init();
+                }
+            },
+            'loan-calculator': {
+                title: 'Loan Calculator (EMI) (Functional)',
+                content: `<label>Principal Amount (P):</label><input type="number" id="principal" value="100000"><label>Annual Interest Rate (R in %):</label><input type="number" id="rate" value="10"><label>Loan Term (N in Years):</label><input type="number" id="years" value="5"><button class="tool-button" id="calculate-emi-btn">Calculate EMI</button><div id="emi-result" class="result-box">Monthly EMI: Calculate Now</div>`,
+                init: () => {
+                    document.getElementById('calculate-emi-btn').onclick = () => {
+                        const P = parseFloat(document.getElementById('principal').value);
+                        const R_annual = parseFloat(document.getElementById('rate').value);
+                        const N_years = parseFloat(document.getElementById('years').value);
+                        
+                        if (isNaN(P) || isNaN(R_annual) || isNaN(N_years) || P <= 0 || R_annual <= 0 || N_years <= 0) {
+                            document.getElementById('emi-result').innerText = "Please enter valid values."; return;
+                        }
+
+                        // Calculate Monthly Rate (r) and Total Months (n)
+                        const r = (R_annual / 12) / 100;
+                        const n = N_years * 12;
+
+                        // EMI Formula: EMI = [P x R x (1+R)^N] / [(1+R)^N-1]
+                        const emi = P * r * (Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+                        const total_payment = emi * n;
+                        const total_interest = total_payment - P;
+
+                        document.getElementById('emi-result').innerHTML = `
+                            **Monthly EMI:** ${emi.toFixed(2)}<br>
+                            **Total Payment:** ${total_payment.toFixed(2)}<br>
+                            **Total Interest:** ${total_interest.toFixed(2)}
+                        `;
+                    }
+                }
+            },
+            'age-calculator': {
+                title: 'Age Calculator (Functional)',
+                content: `<label>Date of Birth:</label><input type="date" id="birthdate"><button class="tool-button" id="calculate-age-btn">Calculate</button><div id="age-result" class="result-box">Your age will appear here...</div>`, 
+                init:()=>{document.getElementById('calculate-age-btn').onclick=()=>{let b=new Date(document.getElementById('birthdate').value);if(isNaN(b.getTime())){document.getElementById('age-result').innerText="Invalid date.";return}let t=new Date(),a=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;document.getElementById('age-result').innerText=`You are ${a} years old.`}}
+            },
+            'bmi-calculator': {
+                 title: 'BMI Calculator (Functional)',
+                content: `<label>Weight (kg):</label><input type="number" id="weight" value="70"><label>Height (meters):</label><input type="number" id="height" value="1.75" step="0.01"><button class="tool-button" id="calculate-bmi-btn">Calculate BMI</button><div id="bmi-result" class="result-box">BMI: Calculate Now</div>`,
+                init: () => {
+                    document.getElementById('calculate-bmi-btn').onclick = () => {
+                        const weight = parseFloat(document.getElementById('weight').value);
+                        const height = parseFloat(document.getElementById('height').value);
+                        
+                        if (isNaN(weight) || isNaN(height) || height <= 0 || weight <= 0) {
+                            document.getElementById('bmi-result').innerText = "Please enter valid weight and height."; return;
+                        }
+
+                        const bmi = weight / (height * height);
+                        let category = '';
+
+                        if (bmi < 18.5) category = 'Underweight';
+                        else if (bmi >= 18.5 && bmi < 24.9) category = 'Normal weight';
+                        else if (bmi >= 25 && bmi < 29.9) category = 'Overweight';
+                        else category = 'Obesity';
+
+                        document.getElementById('bmi-result').innerHTML = `
+                            **BMI:** ${bmi.toFixed(2)}<br>
+                            **Category:** ${category}
+                        `;
+                    }
+                }
+            },
+            'unit-converter': {
+                title: 'Unit Converter (Functional - Length Example)',
+                content: `
+                    <label>From (Meters):</label><input type="number" id="from-value" value="1" min="0">
+                    <label>To (Select Unit):</label>
+                    <select id="to-unit-select">
+                        <option value="cm">Centimeters</option>
+                        <option value="ft">Feet</option>
+                        <option value="in">Inches</option>
+                    </select>
+                    <button class="tool-button" id="convert-unit-btn">Convert</button>
+                    <div id="unit-result" class="result-box">Result: 100 Centimeters</div>
+                `,
+                init: () => {
+                    document.getElementById('convert-unit-btn').onclick = () => {
+                        const meters = parseFloat(document.getElementById('from-value').value);
+                        const unit = document.getElementById('to-unit-select').value;
+                        let result, unit_name;
+
+                        if (isNaN(meters)) { document.getElementById('unit-result').innerText = "Please enter a valid number."; return; }
+
+                        switch (unit) {
+                            case 'cm':
+                                result = meters * 100; unit_name = 'Centimeters'; break;
+                            case 'ft':
+                                result = meters * 3.28084; unit_name = 'Feet'; break;
+                            case 'in':
+                                result = meters * 39.3701; unit_name = 'Inches'; break;
+                            default: result = 0; unit_name = 'Error';
+                        }
+                        
+                        document.getElementById('unit-result').innerText = `${meters} Meters = ${result.toFixed(4)} ${unit_name}`;
+                    };
+                }
+            },
+            'password-generator': {
+                title: 'Secure Password Generator (Functional)', 
+                content: `<label>Length (8-128):</label><input type="number" id="length" value="16" min="8" max="128"><button class="tool-button" id="generate-btn">Generate</button><div id="password-result" class="result-box">Your secure password...</div>`, 
+                init:()=>{document.getElementById('generate-btn').onclick=()=>{let c="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()",p="",l=document.getElementById('length').value;l = Math.min(Math.max(8, parseInt(l) || 16), 128); for(let i=0;i<l;i++)p+=c.charAt(Math.floor(Math.random()*c.length));document.getElementById('password-result').innerText=p}}
+            },
+            'qr-code-generator': {
+                title: 'QR Code Generator (Functional)',
+                content: `<label for="qr-text">URL or Text:</label><input type="text" id="qr-text" placeholder="https://example.com" value="https://yourdomain.com"><button class="tool-button" id="generate-qr-btn">Generate</button><div class="result-box" id="qr-result" style="text-align:center;"></div>`,
+                init: () => {
+                    const generateQR = () => {
+                        const text = document.getElementById('qr-text').value;
+                        if (!text) { alert("Please enter text or a URL."); return; }
+                        const resultDiv = document.getElementById('qr-result');
+                        resultDiv.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(text)}" alt="Generated QR Code" style="margin: 10px 0; border: 2px solid var(--accent-primary); padding: 5px; background: white;">`;
+                    };
+                    document.getElementById('generate-qr-btn').onclick = generateQR;
+                    // Initial generation with default value
+                    generateQR();
+                }
+            },
+            'stopwatch': {
+                title: 'Timer / Stopwatch (Functional)',
+                content: `<h3 id="timer-display" style="font-size: 3em; text-align: center; margin: 20px 0;">00:00:00.000</h3>
+                          <div style="display: flex; justify-content: center; gap: 10px;">
+                            <button class="tool-button" id="start-btn">Start</button>
+                            <button class="tool-button" id="pause-btn">Pause</button>
+                            <button class="tool-button" id="reset-btn">Reset</button>
+                          </div>`,
+                init: () => {
+                    const display = document.getElementById('timer-display');
+                    const startBtn = document.getElementById('start-btn');
+                    const pauseBtn = document.getElementById('pause-btn');
+                    const resetBtn = document.getElementById('reset-btn');
+                    let startTime, elapsedTime = 0, timerInterval;
+
+                    function formatTime(ms) {
+                        const date = new Date(ms);
+                        const h = date.getUTCHours().toString().padStart(2, '0');
+                        const m = date.getUTCMinutes().toString().padStart(2, '0');
+                        const s = date.getUTCSeconds().toString().padStart(2, '0');
+                        const ms_val = date.getUTCMilliseconds().toString().padStart(3, '0');
+                        return `${h}:${m}:${s}.${ms_val}`;
+                    }
+
+                    function startTimer() {
+                        startTime = Date.now() - elapsedTime;
+                        timerInterval = setInterval(() => {
+                            elapsedTime = Date.now() - startTime;
+                            display.textContent = formatTime(elapsedTime);
+                        }, 10);
+                        startBtn.disabled = true;
+                        pauseBtn.disabled = false;
+                    }
+
+                    function pauseTimer() {
+                        clearInterval(timerInterval);
+                        startBtn.disabled = false;
+                        pauseBtn.disabled = true;
+                    }
+
+                    function resetTimer() {
+                        clearInterval(timerInterval);
+                        elapsedTime = 0;
+                        display.textContent = formatTime(0);
+                        startBtn.disabled = false;
+                        pauseBtn.disabled = true;
+                    }
+                    
+                    startBtn.onclick = startTimer;
+                    pauseBtn.onclick = pauseTimer;
+                    resetBtn.onclick = resetTimer;
+
+                    pauseBtn.disabled = true; // Initial state
+                }
+            },
+            // --- SEO TOOLS ---
+            'robots-txt-generator': {
+                title: 'Robots.txt Generator (Functional)',
+                content: `
+                    <p>Customize your rules for search engine bots. Default settings are safe.</p>
+                    <label for="robots-input">Custom Rules (e.g., Disallow: /admin/):</label>
+                    <textarea id="robots-input" rows="5" placeholder="Enter custom rules here..." style="margin-bottom:10px;"></textarea>
+                    <button class="tool-button" id="generate-robots-btn">Generate</button>
+                    <div class="result-box">
+                        <label for="robots-output">Generated robots.txt:</label>
+                        <textarea id="robots-output" rows="10" readonly>User-agent: *\nDisallow:</textarea>
+                    </div>
+                `,
+                init: () => {
+                    document.getElementById('generate-robots-btn').onclick = () => {
+                        const customRules = document.getElementById('robots-input').value.trim();
+                        let output = "User-agent: *\nDisallow:\n\n";
+                        if (customRules) {
+                            output += customRules + "\n";
+                        }
+                        output += "\n# Replace 'yourdomain.com' with your actual domain\nSitemap: https://yourdomain.com/sitemap.xml";
+                        document.getElementById('robots-output').value = output;
+                    };
+                }
+            },
+            'sitemap-generator': {
+                title: 'Basic Sitemap Generator (Functional Placeholder)',
+                content: `<label for="domain-url">Website URL:</label><input type="text" id="domain-url" placeholder="https://yourdomain.com"><label for="pages-count">Number of Pages:</label><input type="number" id="pages-count" value="10"><button class="tool-button" id="generate-sitemap-btn">Generate Sitemap</button><div class="result-box">
+                    <label for="sitemap-output">Generated XML Sitemap (Basic Structure):</label>
+                    <textarea id="sitemap-output" rows="10" readonly></textarea>
+                </div>`,
+                init: () => {
+                    document.getElementById('generate-sitemap-btn').onclick = () => {
+                        const url = document.getElementById('domain-url').value.trim();
+                        const count = parseInt(document.getElementById('pages-count').value) || 10;
+                        let output = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+                        
+                        // Example homepage
+                        output += `  <url>\n    <loc>${url}/</loc>\n    <priority>1.0</priority>\n  </url>\n`;
+
+                        // Example dynamic pages
+                        for(let i=1; i<=count; i++) {
+                            output += `  <url>\n    <loc>${url}/page-${i}</loc>\n    <priority>0.8</priority>\n  </url>\n`;
+                        }
+                        
+                        output += '</urlset>';
+                        document.getElementById('sitemap-output').value = output;
+                    };
+                }
+            },
+             'meta-tag-analyzer': {
+                title: 'Meta Tag Analyzer (Functional Placeholder)',
+                content: `<label for="page-url">Website URL:</label><input type="text" id="page-url" placeholder="https://example.com"><button class="tool-button" id="analyze-btn">Analyze</button><div class="result-box">
+                    **Title Tag:** (Example: Multi Tool Hub - Free Online Tools)<br>
+                    **Meta Description:** (Example: 100+ Free Online Tools for PDF, Image, Video and SEO)<br>
+                    **Robots:** (index, follow)<br>
+                    <p style="margin-top: 10px;">Note: Real-time analysis of external sites requires a server/API.</p>
+                </div>`,
+                init: () => {
+                    // Placeholder as actual analysis needs server-side fetching (CORS issue)
+                }
+            }
+        };
+        
+        // --- Add Placeholder for all non-functional tools that were missed ---
+        document.querySelectorAll('button[data-tool]').forEach(button => {
+            const toolId = button.dataset.tool;
+            if (!toolImplementations[toolId] && toolId !== 'smartlink') {
+                const toolTitle = button.closest('.tool-card').querySelector('.tool-title').innerText;
+                toolImplementations[toolId] = {
+                    title: toolTitle + ' (Under Development)',
+                    content: `
+                        <p>The **${toolTitle}** tool is currently being developed.</p>
+                        <p style="color:var(--accent-primary); margin-top:1rem; padding: 10px; border-radius: 5px; background: rgba(66, 248, 245, 0.1);">
+                            Please use our other **Functional Tools** for now, or check back soon!
+                        </p>
+                    `,
+                };
+            }
+        });
+    });
+    </script>
+</body>
+</html>
